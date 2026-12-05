@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satya Bhai Academy — Online Learning & Exam Prep</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090a0f',
+                        cardDark: '#11131d',
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 2.4s infinite linear',
+                        'float': 'float 3.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500/30 relative overflow-x-hidden">
+
+    <!-- Subtle Ambient Gold Glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[360px] h-[360px] rounded-full bg-amber-500/15 blur-[95px]"></div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[300px] h-[220px] rounded-full bg-sky-500/10 blur-[90px]"></div>
+    </div>
+
+    <!-- Compact Top Bar -->
+    <header class="relative z-10 w-full max-w-md mx-auto px-4 pt-4 pb-1 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cardDark border border-amber-500/30">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="text-[11px] font-bold tracking-wide text-amber-300">VERIFIED ONLINE ACADEMY</span>
+        </div>
+
+        <!-- One-Click Source Code Button -->
+        <button onclick="openCodeModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cardDark hover:bg-slate-800 border border-amber-500/35 text-xs font-bold text-amber-300 shadow-sm active:scale-95 transition-all cursor-pointer">
+            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+            <span>Get Code</span>
+        </button>
+    </header>
+
+    <!-- Main Single-Screen Compact Card -->
+    <main class="relative z-10 w-full max-w-md mx-auto px-4 py-3 flex-1 flex flex-col items-center justify-center">
+        
+        <!-- Royal Dark & Gold Emblem (Crown + Graduation Cap + Satya Bhai) -->
+        <div class="relative mb-4 animate-float">
+            <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-amber-500/35 via-yellow-300/15 to-red-600/20 blur-lg"></div>
+            
+            <div class="relative w-36 h-36 rounded-full p-[3px] bg-gradient-to-b from-yellow-200 via-amber-500 to-amber-800 shadow-[0_0_30px_rgba(245,158,11,0.3)]">
+                <svg viewBox="0 0 220 220" class="w-full h-full rounded-full bg-[#090a0f]" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="royalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF3A1" />
+                            <stop offset="35%" stop-color="#FACC15" />
+                            <stop offset="70%" stop-color="#D97706" />
+                            <stop offset="100%" stop-color="#78350F" />
+                        </linearGradient>
+                        <linearGradient id="redRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#991B1B" />
+                            <stop offset="50%" stop-color="#DC2626" />
+                            <stop offset="100%" stop-color="#991B1B" />
+                        </linearGradient>
+                        <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+                            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.9"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Obsidian Circle & Double Gold Rings -->
+                    <circle cx="110" cy="110" r="106" fill="#090a0f" />
+                    <circle cx="110" cy="110" r="96" fill="none" stroke="url(#royalGold)" stroke-width="4" />
+                    <circle cx="110" cy="110" r="90" fill="none" stroke="url(#royalGold)" stroke-width="1" stroke-dasharray="4 3" opacity="0.6" />
+
+                    <!-- Royal Crown + Graduation Cap Hybrid Icon -->
+                    <g transform="translate(110, 52)" filter="url(#dropShadow)">
+                        <!-- Crown Base -->
+                        <path d="M-28,12 L-34,-10 L-16,2 L0,-16 L16,2 L34,-10 L28,12 Z" fill="url(#royalGold)" />
+                        <rect x="-28" y="13" width="56" height="5" rx="2" fill="url(#royalGold)" />
+                        <!-- Ruby Jewels -->
+                        <circle cx="0" cy="-18" r="3" fill="#EF4444" />
+                        <circle cx="-34" cy="-12" r="2.5" fill="#EF4444" />
+                        <circle cx="34" cy="-12" r="2.5" fill="#EF4444" />
+                        <circle cx="0" cy="5" r="2.5" fill="#DC2626" />
+                    </g>
+
+                    <!-- Bold 'Satya Bhai' Metallic Gold Text -->
+                    <text x="110" y="108" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="33" letter-spacing="-0.5" fill="url(#royalGold)" filter="url(#dropShadow)">Satya Bhai</text>
+
+                    <!-- Crimson Education Banner Ribbon -->
+                    <rect x="34" y="118" width="152" height="24" rx="12" fill="url(#redRibbon)" stroke="url(#royalGold)" stroke-width="1.5" filter="url(#dropShadow)" />
+                    <text x="110" y="134" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.8" fill="#FFFFFF">ONLINE ACADEMY</text>
+
+                    <!-- Bottom Stars & Open Book Emblem -->
+                    <g transform="translate(110, 166)" fill="url(#royalGold)">
+                        <path d="M-16,-3 Q-8,-7 0,-3 Q8,-7 16,-3 L16,6 Q8,2 0,6 Q-8,2 -16,6 Z" fill="none" stroke="url(#royalGold)" stroke-width="2" />
+                        <line x1="0" y1="-3" x2="0" y2="6" stroke="url(#royalGold)" stroke-width="1.5" />
+                        <polygon points="-32,0 -29,2 -30,5 -32,3 -34,5 -33,2 -36,0 -33,0" />
+                        <polygon points="32,0 35,2 34,5 32,3 30,5 31,2 28,0 31,0" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Title & Hindi EdTech Tagline -->
+        <div class="text-center mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-bold mb-1.5">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                <span>Online Academy • Exam Prep</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-yellow-200 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
+                Satya Bhai Academy
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-xs mx-auto leading-relaxed">
+                रोज़ाना फ्री लाइव क्लासेस, PDF नोट्स और टेस्ट सीरीज़ के लिए अभी Telegram से जुड़ें
+            </p>
+        </div>
+
+        <!-- PRIMARY PROMINENT TELEGRAM CTA BUTTON -->
+        <div class="w-full mb-4">
+            <a href="https://t.me/+qd9W_iYQ36pjNGI9" target="_blank" rel="noopener noreferrer"
+               class="group relative block w-full overflow-hidden rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 p-3.5 text-white shadow-[0_0_28px_rgba(14,165,233,0.45)] hover:shadow-[0_0_38px_rgba(14,165,233,0.65)] active:scale-[0.98] transition-all duration-200 border border-sky-300/40">
+                <!-- Shimmer Sweep -->
+                <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-shimmer"></div>
+
+                <div class="relative flex items-center justify-between px-1">
+                    <div class="flex items-center gap-3">
+                        <!-- Official Telegram Paper-Plane SVG Icon -->
+                        <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white text-sky-600 shadow-md">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-base sm:text-lg font-extrabold tracking-tight leading-tight">Join Telegram Channel</span>
+                            <span class="block text-[11px] sm:text-xs text-sky-100 font-medium mt-0.5">Daily Free Notes, Live Class Links & PDFs</span>
+                        </div>
+                    </div>
+
+                    <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-white/20 group-hover:translate-x-1 transition-transform">
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 4 Study Batch Pills (Inspired by FB | GB | GL | DS) -->
+        <div class="w-full grid grid-cols-2 gap-2.5 mb-4">
+            <!-- FB (Red) -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cardDark border border-amber-500/20 hover:border-red-500/50 transition-colors">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center font-extrabold text-xs text-white shadow-md ring-2 ring-amber-400/40 flex-shrink-0">
+                    FB
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">Foundation Batch</div>
+                    <div class="text-[10px] text-slate-400 truncate">Basic to Advance</div>
+                </div>
+            </div>
+
+            <!-- GB (Blue) -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cardDark border border-amber-500/20 hover:border-blue-500/50 transition-colors">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center font-extrabold text-xs text-white shadow-md ring-2 ring-amber-400/40 flex-shrink-0">
+                    GB
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">General Studies</div>
+                    <div class="text-[10px] text-slate-400 truncate">GK & Current Affairs</div>
+                </div>
+            </div>
+
+            <!-- GL (Green) -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cardDark border border-amber-500/20 hover:border-emerald-500/50 transition-colors">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center font-extrabold text-xs text-white shadow-md ring-2 ring-amber-400/40 flex-shrink-0">
+                    GL
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">General Learning</div>
+                    <div class="text-[10px] text-slate-400 truncate">Concept & Practice</div>
+                </div>
+            </div>
+
+            <!-- DS (Purple) -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cardDark border border-amber-500/20 hover:border-purple-500/50 transition-colors">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center font-extrabold text-xs text-white shadow-md ring-2 ring-amber-400/40 flex-shrink-0">
+                    DS
+                </div>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">Daily Study & Tests</div>
+                    <div class="text-[10px] text-slate-400 truncate">Mock Quiz & PDFs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact Secondary Action Buttons (WhatsApp Study Group & Free PDF Notes) -->
+        <div class="w-full grid grid-cols-2 gap-2.5">
+            <button onclick="showToast('WhatsApp Study Group link Telegram channel par pin kiya gaya hai!')"
+                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs active:scale-95 transition-all cursor-pointer">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                <span>WhatsApp Group</span>
+            </button>
+
+            <button onclick="showToast('Free Notes PDF download shuru ho gaya hai!')"
+                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs active:scale-95 transition-all cursor-pointer">
+                <i data-lucide="file-down" class="w-4 h-4 text-amber-400"></i>
+                <span>Free Notes PDF</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Compact Footer with View / Copy Source Code -->
+    <footer class="relative z-10 w-full max-w-md mx-auto px-4 py-3.5 text-center border-t border-slate-800/80">
+        <button onclick="openCodeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cardDark hover:bg-slate-800 border border-amber-500/30 text-[11px] font-bold text-amber-300 mb-2 transition-colors cursor-pointer">
+            <i data-lucide="code" class="w-3.5 h-3.5"></i>
+            <span>View / Copy Source Code</span>
+        </button>
+        <p class="text-[11px] text-slate-400">
+            © 2026 <span class="text-amber-300 font-semibold">Satya Bhai Academy</span> • All Rights Reserved
+        </p>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-cardDark border border-amber-400/50 text-xs font-semibold text-amber-200 shadow-2xl">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+        <span id="toastText">Notification</span>
+    </div>
+
+    <!-- Built-in Source Code Viewer & Copy Modal -->
+    <div id="codeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-xl rounded-2xl bg-cardDark border border-amber-500/35 p-4 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-code-2" class="w-4 h-4 text-amber-400"></i>
+                    <h3 class="text-sm font-extrabold text-white">Complete HTML Source Code</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copySourceCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copyLabel">Copy Code</span>
+                    </button>
+                    <button onclick="closeCodeModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-3 flex-1 overflow-hidden rounded-xl bg-obsidian border border-slate-800">
+                <textarea id="codeTextarea" readonly class="w-full h-72 sm:h-80 p-3 bg-transparent text-emerald-400 font-mono text-[11px] leading-relaxed focus:outline-none resize-none"></textarea>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2 text-center">
+                Is code ko <code class="text-amber-300 font-semibold">index.html</code> naam se save karein.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Toast Feedback Helper
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastText');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Source Code Viewer & Copy Logic
+        const codeModal = document.getElementById('codeModal');
+        const codeTextarea = document.getElementById('codeTextarea');
+        const copyLabel = document.getElementById('copyLabel');
+
+        function openCodeModal() {
+            codeTextarea.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            codeModal.classList.remove('hidden');
+            codeModal.classList.add('flex');
+        }
+
+        function closeCodeModal() {
+            codeModal.classList.add('hidden');
+            codeModal.classList.remove('flex');
+        }
+
+        function copySourceCode() {
+            codeTextarea.select();
+            codeTextarea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            copyLabel.textContent = 'Copied!';
+            showToast('Complete HTML code clipboard par copy ho gaya!');
+            setTimeout(() => {
+                copyLabel.textContent = 'Copy Code';
+            }, 2000);
+        }
+
+        codeModal.addEventListener('click', (e) => {
+            if (e.target === codeModal) closeCodeModal();
+        });
+    </script>
+</body>
+</html>
